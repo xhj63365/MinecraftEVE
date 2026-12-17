@@ -9,15 +9,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum UnitType {
-    ZOMBIE("zombie", "僵尸", 1, EntityTypes.ZOMBIE, Side.BOTH),
-    SKELETON("skeleton", "小白", 3, EntityTypes.SKELETON, Side.BOTH),
-    SPIDER("spider", "蜘蛛", 2, EntityTypes.SPIDER, Side.BOTH),
-    VINDICATOR("vindicator", "卫道士", 7, EntityTypes.VINDICATOR, Side.BOTH),
-    CREEPER("creeper", "苦力怕", 8, EntityTypes.CREEPER, Side.BOTH),
-    BLAZE("blaze", "烈焰人", 9, EntityTypes.BLAZE, Side.BOTH),
-    WITCH("witch", "女巫", 10, EntityTypes.WITCH, Side.BOTH),
-    IRON_GOLEM("golem", "铁傀儡", 20, EntityTypes.IRON_GOLEM, Side.DEFENDER_ONLY),
-    ENDERMAN("enderman", "末影人", 14, EntityTypes.ENDERMAN, Side.ATTACKER_ONLY);
+    ZOMBIE("zombie", "僵尸", 2, EntityTypes.ZOMBIE, Side.BOTH),
+    SKELETON("skeleton", "小白", 4, EntityTypes.SKELETON, Side.BOTH),
+    SPIDER("spider", "蜘蛛", 3, EntityTypes.SPIDER, Side.BOTH),
+    VINDICATOR("vindicator", "卫道士", 10, EntityTypes.VINDICATOR, Side.BOTH),
+    CREEPER("creeper", "苦力怕", 12, EntityTypes.CREEPER, Side.BOTH),
+    BLAZE("blaze", "烈焰人", 14, EntityTypes.BLAZE, Side.BOTH),
+    WITCH("witch", "女巫", 16, EntityTypes.WITCH, Side.BOTH),
+    IRON_GOLEM("golem", "铁傀儡", 30, EntityTypes.IRON_GOLEM, Side.DEFENDER_ONLY),
+    ENDERMAN("enderman", "末影人", 22, EntityTypes.ENDERMAN, Side.ATTACKER_ONLY);
 
     public final String id;
     public final String zh;

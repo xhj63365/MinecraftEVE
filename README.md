@@ -17,20 +17,20 @@
 
 | 单位        | id          | 价格 | 性价比说明              |
 |-------------|-------------|------|-------------------------|
-| 僵尸        | zombie      | 1    | 近战填线，便宜量大      |
-| 蜘蛛        | spider      | 2    | 16 血，靠速度与爬墙     |
-| 小白        | skeleton    | 3    | 远程无伤输出            |
-| 卫道士      | vindicator  | 7    | 24 血 + 13 伤害，近战王 |
-| 苦力怕      | creeper     | 8    | 43 爆炸伤害，只炸羊毛   |
-| 烈焰人      | blaze       | 9    | 飞行 + 远程火球         |
-| 女巫        | witch       | 10   | 药水持续输出            |
-| 铁傀儡      | golem       | 20   | 100 血肉盾，仅守方可买  |
-| 末影人      | enderman    | 14   | 40 血瞬移，仅攻方可买   |
+| 僵尸        | zombie      | 2    | 近战填线，便宜量大      |
+| 蜘蛛        | spider      | 3    | 16 血，靠速度与爬墙     |
+| 小白        | skeleton    | 4    | 远程无伤输出            |
+| 卫道士      | vindicator  | 10   | 24 血 + 13 伤害，近战王 |
+| 苦力怕      | creeper     | 12   | 43 爆炸伤害，只炸羊毛   |
+| 烈焰人      | blaze       | 14   | 飞行 + 远程火球         |
+| 女巫        | witch       | 16   | 药水持续输出            |
+| 铁傀儡      | golem       | 30   | 100 血肉盾，仅守方可买  |
+| 末影人      | enderman    | 22   | 40 血瞬移，仅攻方可买   |
 
 ## 安装
 
 1. 安装 Minecraft 26.3 的 Fabric Loader（推荐 0.20.1）和 [Fabric API 0.169.4+26.3](https://modrinth.com/mod/fabric-api)。
-2. 把 `build/libs/minecrafteve-0.1.3.jar` 放入 `.minecraft/mods/`。
+2. 把 `build/libs/minecrafteve-0.1.4.jar` 放入 `.minecraft/mods/`。
 3. 启动游戏，进入单人世界（需要开作弊）。
 
 ## 命令列表（游戏内）
@@ -59,7 +59,7 @@
 ./gradlew build
 ```
 
-产物在 `build/libs/minecrafteve-0.1.3.jar`。
+产物在 `build/libs/minecrafteve-0.1.4.jar`。
 
 ## 测试建议（单机沙盒）
 
