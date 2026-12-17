@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -36,6 +37,16 @@ public class McRtsMod implements ModInitializer {
             boolean isCore = entity.entityTags().contains(RtsGame.TAG_CORE);
             if (isRtsUnit && !isCore && source.is(DamageTypeTags.IS_EXPLOSION)) {
                 return false;
+            }
+            // 同阵营友军伤害免疫：RTS 单位打到自己人（含核心）直接判无效
+            if (isRtsUnit) {
+                Team victimTeam = RtsGame.teamOf(entity);
+                Entity attacker = source.getEntity();
+                if (attacker == null) attacker = source.getDirectEntity();
+                Team attackerTeam = attacker == null ? null : RtsGame.teamOf(attacker);
+                if (victimTeam != null && attackerTeam == victimTeam) {
+                    return false;
+                }
             }
             return true;
         });

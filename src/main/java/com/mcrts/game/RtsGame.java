@@ -294,12 +294,16 @@ public final class RtsGame {
         return spawnD;
     }
 
-    private static Team unitTeam(Mob mob) {
-        for (String tag : mob.entityTags()) {
-            if (tag.equals(Team.ATTACKER.tag)) return Team.ATTACKER;
-            if (tag.equals(Team.DEFENDER.tag)) return Team.DEFENDER;
-        }
+    public static Team teamOf(Entity entity) {
+        if (entity == null) return null;
+        var tags = entity.entityTags();
+        if (tags.contains(Team.ATTACKER.tag)) return Team.ATTACKER;
+        if (tags.contains(Team.DEFENDER.tag)) return Team.DEFENDER;
         return null;
+    }
+
+    private static Team unitTeam(Mob mob) {
+        return teamOf(mob);
     }
 
     private static boolean isEnemy(Team myTeam, LivingEntity target) {

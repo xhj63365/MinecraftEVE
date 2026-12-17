@@ -4,12 +4,19 @@
 	"version": "${version}",
 	"name": "MinecraftEVE",
 	"description": "用金币组建怪物军团攻防基地的即时战略小游戏（单机沙盒测试版）",
-	"authors": ["千问Go"],
+	"authors": [
+		"千问Go"
+	],
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["com.mcrts.McRtsMod"]
+		"main": [
+			"com.mcrts.McRtsMod"
+		]
 	},
+	"mixins": [
+		"mcrts.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
