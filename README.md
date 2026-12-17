@@ -28,7 +28,7 @@
 ## 安装
 
 1. 安装 Minecraft 26.3 的 Fabric Loader（推荐 0.20.1）和 [Fabric API 0.169.4+26.3](https://modrinth.com/mod/fabric-api)。
-2. 把 `build/libs/mc-rts-0.1.0.jar` 放入 `.minecraft/mods/`。
+2. 把 `build/libs/minecrafteve-0.1.1.jar` 放入 `.minecraft/mods/`。
 3. 启动游戏，进入单人世界（需要开作弊）。
 
 ## 命令列表（游戏内）
@@ -57,7 +57,7 @@
 ./gradlew build
 ```
 
-产物在 `build/libs/mc-rts-0.1.0.jar`。
+产物在 `build/libs/minecrafteve-0.1.1.jar`。
 
 ## 测试建议（单机沙盒）
 
