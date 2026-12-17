@@ -71,7 +71,7 @@ public final class RtsCommands {
             for (ServerPlayer sp : src.getServer().getPlayerList().getPlayers()) {
                 ShopItems.give(sp);
             }
-            src.sendSuccess(() -> Component.literal("购买菜单已放进物品栏：手持兵种蛋右键地面即可放置并扣币").withStyle(ChatFormatting.GOLD), false);
+            src.sendSuccess(() -> Component.literal("购买菜单已放进物品栏：手持兵种蛋右键即可在己方出生点召唤并扣币").withStyle(ChatFormatting.GOLD), false);
         }
         return 1;
     }
@@ -134,7 +134,7 @@ public final class RtsCommands {
         ServerPlayer p = requirePlayer(src);
         if (p == null) return 0;
         ShopItems.give(p);
-        src.sendSuccess(() -> Component.literal("购买菜单已放入物品栏：手持对应的蛋右键地面，就会在哪放置兵种并扣币").withStyle(ChatFormatting.GOLD), false);
+        src.sendSuccess(() -> Component.literal("购买菜单已放入物品栏：手持对应的蛋右键，就会在己方出生点召唤兵种并扣币").withStyle(ChatFormatting.GOLD), false);
         return 1;
     }
 

@@ -47,8 +47,7 @@ public class McRtsMod implements ModInitializer {
             if (type == null) return InteractionResult.PASS;
             if (level.isClientSide()) return InteractionResult.SUCCESS;
             if (!(player instanceof ServerPlayer sp) || !(level instanceof ServerLevel sl)) return InteractionResult.PASS;
-            BlockPos placePos = hitResult.getBlockPos().relative(hitResult.getDirection());
-            RtsGame.tryPlace(sp, type, sl, placePos);
+            RtsGame.tryPlace(sp, type, sl);
             return InteractionResult.SUCCESS;
         });
 
@@ -59,7 +58,7 @@ public class McRtsMod implements ModInitializer {
             if (type == null) return InteractionResult.PASS;
             if (level.isClientSide()) return InteractionResult.SUCCESS;
             if (!(player instanceof ServerPlayer sp) || !(level instanceof ServerLevel sl)) return InteractionResult.PASS;
-            RtsGame.tryPlace(sp, type, sl, sp.blockPosition());
+            RtsGame.tryPlace(sp, type, sl);
             return InteractionResult.SUCCESS;
         });
 

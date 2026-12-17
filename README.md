@@ -28,7 +28,7 @@
 ## 安装
 
 1. 安装 Minecraft 26.3 的 Fabric Loader（推荐 0.20.1）和 [Fabric API 0.169.4+26.3](https://modrinth.com/mod/fabric-api)。
-2. 把 `build/libs/minecrafteve-0.1.1.jar` 放入 `.minecraft/mods/`。
+2. 把 `build/libs/minecrafteve-0.1.2.jar` 放入 `.minecraft/mods/`。
 3. 启动游戏，进入单人世界（需要开作弊）。
 
 ## 命令列表（游戏内）
@@ -41,7 +41,7 @@
 /rts stop                            立即结束
 /rts side attacker|defender          切换你指挥的阵营（默认进攻方）
 /rts buy <单位id> [数量]             购买兵种
-/rts menu                   — 把购买菜单（兵种蛋）放进物品栏，右键地面放置
+/rts menu                   — 把购买菜单（兵种蛋）放进物品栏，右键召唤
 /rts status                          查看金币/收入/剩余时间
 /rts income <n>                      设置每秒收入（默认 10）
 /rts duration <seconds>              设置对战时长（默认 600 秒 = 10 分钟）
@@ -57,7 +57,7 @@
 ./gradlew build
 ```
 
-产物在 `build/libs/minecrafteve-0.1.1.jar`。
+产物在 `build/libs/minecrafteve-0.1.2.jar`。
 
 ## 测试建议（单机沙盒）
 
@@ -65,7 +65,7 @@
 2. 走到另一侧（建议隔 50~100 格）`/rts spawn defender`。
 3. `/rts core` 在自己脚下生成守方核心。
 4. `/rts start` 开始对战。
-5. `/rts side attacker`（或 defender）切换指挥方，然后用 `/rts menu                   — 把购买菜单（兵种蛋）放进物品栏，右键地面放置
+5. `/rts side attacker`（或 defender）切换指挥方，然后用 `/rts menu` 拿取兵种蛋；选中蛋右键即可在己方出生点召唤并扣币。
 6. 切旁观模式（`/gamemode spectator`）方便观察。
 
 ## 设计取舍
@@ -76,6 +76,6 @@
 - 苦力怕贴到目标 3 格内就强制点燃引线，避免被原版目标选择反复打断。
 - 爆炸伤害会扣核心血量，但对所有 RTS 单位（包括友军）无效，防止苦力怕误伤。
 - 基地核心是 200 血的铁傀儡（关掉 AI），可被普通近战和爆炸扣血。
-- 右键地面放置兵种蛋会自动扣金币并生成一只对应的兵。
+- 右键兵种蛋会在己方出生点召唤对应的兵，并自动扣金币。
 - 核心是 200 血的 ArmorStand，被摧毁即进攻方获胜。
 - 爆炸伤害对带有 `rts_unit` 标签的非玩家实体无效（防止友军误伤）。

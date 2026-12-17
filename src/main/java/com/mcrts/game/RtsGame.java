@@ -140,8 +140,8 @@ public final class RtsGame {
                 + "（实际生成 " + spawned + "），剩余 " + goldOf(team) + " 币";
     }
 
-    /** 物品栏菜单右键放置：检查金币、扣钱、在指定位置生成一只兵 */
-    public static boolean tryPlace(ServerPlayer player, UnitType type, ServerLevel level, BlockPos pos) {
+    /** 物品栏菜单右键：检查金币、扣钱，在该方出生点生成一只兵 */
+    public static boolean tryPlace(ServerPlayer player, UnitType type, ServerLevel level) {
         if (!running) {
             player.sendSystemMessage(Component.literal("对战尚未开始，请先 /rts start").withStyle(ChatFormatting.RED));
             return false;
@@ -160,21 +160,16 @@ public final class RtsGame {
             if (team == Team.ATTACKER) goldA -= type.price;
             else goldD -= type.price;
         }
-        Mob mob = type.entityType.spawn(level, pos, EntitySpawnReason.COMMAND);
-        if (mob == null) {
+        int spawned = spawnUnits(team, type, 1, level);
+        if (spawned == 0) {
             synchronized (LOCK) {
                 if (team == Team.ATTACKER) goldA += type.price;
                 else goldD += type.price;
             }
-            player.sendSystemMessage(Component.literal("这个位置放不下，已退回金币").withStyle(ChatFormatting.RED));
+            player.sendSystemMessage(Component.literal("该方出生点放不下，已退回金币").withStyle(ChatFormatting.RED));
             return false;
         }
-        mob.addTag(TAG_UNIT);
-        mob.addTag(team.tag);
-        mob.setPersistenceRequired();
-        mob.setCustomName(Component.literal(team.zh + "·" + type.zh).withStyle(team.color));
-        mob.setCustomNameVisible(true);
-        player.sendSystemMessage(Component.literal("已放置 " + type.zh + " -" + type.price + " 币，剩余 " + goldOf(team) + " 币").withStyle(ChatFormatting.GREEN));
+        player.sendSystemMessage(Component.literal("已在" + team.zh + "出生点召唤 " + type.zh + " -" + type.price + " 币，剩余 " + goldOf(team) + " 币").withStyle(ChatFormatting.GREEN));
         return true;
     }
 
