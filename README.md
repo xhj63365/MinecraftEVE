@@ -4,7 +4,7 @@
 
 ## 玩法简介
 
-- 进攻方/守方各获得 1000 币作为启动资金。
+- 进攻方/守方各获得 100 币作为启动资金。
 - 随时间获得稳定收入（默认每秒 +10）。
 - 进攻方：用金币购买怪物，摧毁守方"基地核心"（200 血的 ArmorStand）。
 - 守方：守住基地，撑满指定时长（默认 10 分钟）或全歼进攻方。
@@ -37,11 +37,11 @@
 /rts help                            查看所有命令
 /rts spawn attacker|defender         在自己脚下设置该方出生点
 /rts core                            在自己位置生成守方基地核心
-/rts start                           开始对战（双方各 1000 币）
+/rts start                           开始对战（双方各 100 币）
 /rts stop                            立即结束
 /rts side attacker|defender          切换你指挥的阵营（默认进攻方）
 /rts buy <单位id> [数量]             购买兵种
-/rts menu                            打开可点击的购买菜单
+/rts menu                   — 把购买菜单（兵种蛋）放进物品栏，右键地面放置
 /rts status                          查看金币/收入/剩余时间
 /rts income <n>                      设置每秒收入（默认 10）
 /rts duration <seconds>              设置对战时长（默认 600 秒 = 10 分钟）
@@ -65,7 +65,7 @@
 2. 走到另一侧（建议隔 50~100 格）`/rts spawn defender`。
 3. `/rts core` 在自己脚下生成守方核心。
 4. `/rts start` 开始对战。
-5. `/rts side attacker`（或 defender）切换指挥方，然后用 `/rts menu` 点击购买，或 `/rts buy zombie 20`。
+5. `/rts side attacker`（或 defender）切换指挥方，然后用 `/rts menu                   — 把购买菜单（兵种蛋）放进物品栏，右键地面放置
 6. 切旁观模式（`/gamemode spectator`）方便观察。
 
 ## 设计取舍

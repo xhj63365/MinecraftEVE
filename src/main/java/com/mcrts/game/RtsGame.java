@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
@@ -17,10 +16,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
 import java.util.List;
@@ -34,8 +32,8 @@ public final class RtsGame {
     private static final Object LOCK = new Object();
 
     private static boolean running = false;
-    private static int goldA = 1000;
-    private static int goldD = 1000;
+    private static int goldA = 100;
+    private static int goldD = 100;
     private static int incomePerSecond = 10;
     private static int durationSeconds = 600;
     private static long elapsedTicks = 0;
@@ -90,19 +88,20 @@ public final class RtsGame {
                 if (old != null) old.discard();
                 coreId = null;
             }
-            ArmorStand stand = EntityTypes.ARMOR_STAND.spawn(level, pos, EntitySpawnReason.COMMAND);
-            if (stand == null) return "生成核心失败";
-            stand.setCustomName(Component.literal("基地核心").withStyle(ChatFormatting.GOLD));
-            stand.setCustomNameVisible(true);
-            stand.setNoGravity(true);
-            stand.addTag(TAG_UNIT);
-            stand.addTag(TAG_CORE);
-            stand.addTag(Team.DEFENDER.tag);
-            // ArmorStand 不是 Mob，不会被自然刷掉，无需 setPersistenceRequired
-            AttributeInstance attr = stand.getAttribute(Attributes.MAX_HEALTH);
+            // 核心改用铁傀儡（可被爆炸/近战正常扣血），关掉 AI 让它原地当靶子
+            Mob core = EntityTypes.IRON_GOLEM.spawn(level, pos, EntitySpawnReason.COMMAND);
+            if (core == null) return "生成核心失败";
+            core.setCustomName(Component.literal("基地核心").withStyle(ChatFormatting.GOLD));
+            core.setCustomNameVisible(true);
+            core.setNoAi(true);
+            core.setPersistenceRequired();
+            core.addTag(TAG_UNIT);
+            core.addTag(TAG_CORE);
+            core.addTag(Team.DEFENDER.tag);
+            AttributeInstance attr = core.getAttribute(Attributes.MAX_HEALTH);
             if (attr != null) attr.setBaseValue(200.0);
-            stand.setHealth(200f);
-            coreId = stand.getUUID();
+            core.setHealth(200f);
+            coreId = core.getUUID();
             return "已在 " + pos.toShortString() + " 生成基地核心（200 血）";
         }
     }
@@ -111,11 +110,11 @@ public final class RtsGame {
         synchronized (LOCK) {
             if (spawnA == null) return "请先用 /rts spawn attacker 设置进攻方出生点";
             if (spawnD == null) return "请先用 /rts spawn defender 设置守方出生点";
-            goldA = 1000;
-            goldD = 1000;
+            goldA = 100;
+            goldD = 100;
             elapsedTicks = 0;
             running = true;
-            return "对战开始！双方各 1000 币，收入 " + incomePerSecond + "/秒，守方需撑过 " + (durationSeconds / 60) + " 分钟";
+            return "对战开始！双方各 100 币，收入 " + incomePerSecond + "/秒，守方需撑过 " + (durationSeconds / 60) + " 分钟";
         }
     }
 
@@ -141,6 +140,44 @@ public final class RtsGame {
                 + "（实际生成 " + spawned + "），剩余 " + goldOf(team) + " 币";
     }
 
+    /** 物品栏菜单右键放置：检查金币、扣钱、在指定位置生成一只兵 */
+    public static boolean tryPlace(ServerPlayer player, UnitType type, ServerLevel level, BlockPos pos) {
+        if (!running) {
+            player.sendSystemMessage(Component.literal("对战尚未开始，请先 /rts start").withStyle(ChatFormatting.RED));
+            return false;
+        }
+        Team team = sideOf(player.getUUID());
+        if (!type.allows(team)) {
+            player.sendSystemMessage(Component.literal(type.zh + " " + type.side.label).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        synchronized (LOCK) {
+            int gold = team == Team.ATTACKER ? goldA : goldD;
+            if (gold < type.price) {
+                player.sendSystemMessage(Component.literal("余额不足：需要 " + type.price + " 币，当前 " + gold + " 币").withStyle(ChatFormatting.RED));
+                return false;
+            }
+            if (team == Team.ATTACKER) goldA -= type.price;
+            else goldD -= type.price;
+        }
+        Mob mob = type.entityType.spawn(level, pos, EntitySpawnReason.COMMAND);
+        if (mob == null) {
+            synchronized (LOCK) {
+                if (team == Team.ATTACKER) goldA += type.price;
+                else goldD += type.price;
+            }
+            player.sendSystemMessage(Component.literal("这个位置放不下，已退回金币").withStyle(ChatFormatting.RED));
+            return false;
+        }
+        mob.addTag(TAG_UNIT);
+        mob.addTag(team.tag);
+        mob.setPersistenceRequired();
+        mob.setCustomName(Component.literal(team.zh + "·" + type.zh).withStyle(team.color));
+        mob.setCustomNameVisible(true);
+        player.sendSystemMessage(Component.literal("已放置 " + type.zh + " -" + type.price + " 币，剩余 " + goldOf(team) + " 币").withStyle(ChatFormatting.GREEN));
+        return true;
+    }
+
     private static int spawnUnits(Team team, UnitType type, int count, ServerLevel level) {
         BlockPos base = team == Team.ATTACKER ? spawnA : spawnD;
         if (base == null) return 0;
@@ -162,10 +199,7 @@ public final class RtsGame {
     }
 
     public static void onServerTick(MinecraftServer server) {
-        long tickCount = server.getTickCount();
-        if (tickCount % 5 == 0) {
-            tickUnits(server);
-        }
+        tickUnits(server);
         if (!running) return;
         long newElapsed;
         int incomeNow = incomePerSecond;
@@ -224,6 +258,8 @@ public final class RtsGame {
             for (Entity e : level.getAllEntities()) {
                 if (!(e instanceof Mob mob)) continue;
                 if (!e.entityTags().contains(TAG_UNIT)) continue;
+                // 基地核心不参与 AI 处理（它自己不会动，也不能被自己的 AI 改目标）
+                if (e.entityTags().contains(TAG_CORE)) continue;
                 mob.setPersistenceRequired();
                 if (mob.getRemainingFireTicks() > 0) mob.setRemainingFireTicks(0);
                 Team team = unitTeam(mob);
@@ -242,6 +278,13 @@ public final class RtsGame {
                             mob.getNavigation().moveTo(
                                     goal.getX() + 0.5, goal.getY(), goal.getZ() + 0.5, 1.0);
                         }
+                    }
+                }
+                // 苦力怕贴到目标 3 格内就强制点燃引线，避免被原版目标选择反复打断
+                if (mob instanceof Creeper creeper) {
+                    LivingEntity t = creeper.getTarget();
+                    if (t != null && isEnemy(team, t) && creeper.distanceToSqr(t) < 9.0) {
+                        creeper.setSwellDir(1);
                     }
                 }
             }
@@ -266,11 +309,11 @@ public final class RtsGame {
 
     private static boolean isEnemy(Team myTeam, LivingEntity target) {
         if (target == null) return false;
-        String myOpp = myTeam.opposite().tag;
-        for (String tag : target.entityTags()) {
-            if (tag.equals(myOpp) || tag.equals(TAG_CORE)) return true;
+        // 核心只有进攻方视为敌方目标；守方单位绝不能攻击自家核心
+        if (target.entityTags().contains(TAG_CORE)) {
+            return myTeam == Team.ATTACKER;
         }
-        return false;
+        return target.entityTags().contains(myTeam.opposite().tag);
     }
 
     private static LivingEntity findNearestEnemy(Mob mob, Team myTeam) {

@@ -67,6 +67,12 @@ public final class RtsCommands {
     private static int doStart(CommandSourceStack src) {
         String result = RtsGame.start();
         src.sendSuccess(() -> Component.literal(result), false);
+        if (RtsGame.isRunning()) {
+            for (ServerPlayer sp : src.getServer().getPlayerList().getPlayers()) {
+                ShopItems.give(sp);
+            }
+            src.sendSuccess(() -> Component.literal("购买菜单已放进物品栏：手持兵种蛋右键地面即可放置并扣币").withStyle(ChatFormatting.GOLD), false);
+        }
         return 1;
     }
 
@@ -127,15 +133,8 @@ public final class RtsCommands {
     private static int doMenu(CommandSourceStack src) {
         ServerPlayer p = requirePlayer(src);
         if (p == null) return 0;
-        src.sendSystemMessage(Component.literal("=== MinecraftEVE 购买菜单 ===").withStyle(ChatFormatting.GOLD));
-        for (UnitType type : UnitType.all()) {
-            MutableComponent line = Component.literal("[").withStyle(ChatFormatting.WHITE)
-                    .append(Component.literal(type.zh + " " + type.price + "币").withStyle(ChatFormatting.YELLOW))
-                    .append(Component.literal("]").withStyle(ChatFormatting.WHITE));
-            Style style = Style.EMPTY.withClickEvent(new ClickEvent.RunCommand("/rts buy " + type.id));
-            src.sendSystemMessage(line.withStyle(style));
-        }
-        src.sendSystemMessage(Component.literal("提示：先 /rts side attacker|defender 切换指挥方").withStyle(ChatFormatting.GRAY));
+        ShopItems.give(p);
+        src.sendSuccess(() -> Component.literal("购买菜单已放入物品栏：手持对应的蛋右键地面，就会在哪放置兵种并扣币").withStyle(ChatFormatting.GOLD), false);
         return 1;
     }
 
