@@ -127,7 +127,7 @@ public final class RtsCommands {
     private static int doMenu(CommandSourceStack src) {
         ServerPlayer p = requirePlayer(src);
         if (p == null) return 0;
-        src.sendSystemMessage(Component.literal("=== MC 军团 RTS 购买菜单 ===").withStyle(ChatFormatting.GOLD));
+        src.sendSystemMessage(Component.literal("=== MinecraftEVE 购买菜单 ===").withStyle(ChatFormatting.GOLD));
         for (UnitType type : UnitType.all()) {
             MutableComponent line = Component.literal("[").withStyle(ChatFormatting.WHITE)
                     .append(Component.literal(type.zh + " " + type.price + "币").withStyle(ChatFormatting.YELLOW))
@@ -142,7 +142,7 @@ public final class RtsCommands {
     private static int doStatus(CommandSourceStack src) {
         ServerPlayer p = src.getPlayer();
         Team side = p == null ? Team.ATTACKER : RtsGame.sideOf(p.getUUID());
-        Component msg = Component.literal("=== MC 军团 RTS 状态 ===\n").withStyle(ChatFormatting.GOLD)
+        Component msg = Component.literal("=== MinecraftEVE 状态 ===\n").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal("状态：" + (RtsGame.isRunning() ? "对战中" : "未开始") + "\n").withStyle(ChatFormatting.GRAY))
                 .append(Component.literal("进攻方金币：" + RtsGame.goldOf(Team.ATTACKER) + "\n").withStyle(Team.ATTACKER.color))
                 .append(Component.literal("守方金币：" + RtsGame.goldOf(Team.DEFENDER) + "\n").withStyle(Team.DEFENDER.color))
@@ -178,7 +178,7 @@ public final class RtsCommands {
     }
 
     private static int doHelp(CommandSourceStack src) {
-        src.sendSystemMessage(Component.literal("=== MC 军团 RTS 命令 ===").withStyle(ChatFormatting.GOLD));
+        src.sendSystemMessage(Component.literal("=== MinecraftEVE 命令 ===").withStyle(ChatFormatting.GOLD));
         for (String line : new String[]{
                 "/rts spawn attacker|defender  — 在自己脚下设置该方出生点",
                 "/rts core                   — 在自己位置生成守方基地核心",

@@ -199,7 +199,7 @@ public final class RtsGame {
 
         if (newElapsed % 20 == 0) {
             int remaining = (int) Math.max(0, durationSeconds - newElapsed / 20);
-            Component msg = Component.literal("[MC军团RTS] ").withStyle(ChatFormatting.GOLD)
+            Component msg = Component.literal("[MinecraftEVE] ").withStyle(ChatFormatting.GOLD)
                     .append(Component.literal("进攻方 ").withStyle(ChatFormatting.GRAY))
                     .append(Component.literal(goldA + "币 ").withStyle(Team.ATTACKER.color))
                     .append(Component.literal("| 守方 ").withStyle(ChatFormatting.GRAY))
@@ -213,7 +213,7 @@ public final class RtsGame {
         synchronized (LOCK) {
             running = false;
         }
-        Component msg = Component.literal("【MC军团RTS】").withStyle(ChatFormatting.GOLD)
+        Component msg = Component.literal("【MinecraftEVE】").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(" 胜利方：" + winner.zh).withStyle(winner.color))
                 .append(Component.literal("  (" + reason + ")").withStyle(ChatFormatting.GRAY));
         server.getPlayerList().broadcastSystemMessage(msg, false);

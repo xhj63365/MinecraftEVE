@@ -1,4 +1,4 @@
-# MC 军团 RTS（mcrts）
+# MinecraftEVE（mcrts）
 
 一个用 Fabric 实现的 Minecraft 26.3 模组，把怪物变成你可以用金币购买的"兵种"，和守方基地核心进行攻防对战。
 

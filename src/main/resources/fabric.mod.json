@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "mcrts",
 	"version": "${version}",
-	"name": "MC 军团 RTS",
+	"name": "MinecraftEVE",
 	"description": "用金币组建怪物军团攻防基地的即时战略小游戏（单机沙盒测试版）",
 	"authors": ["千问Go"],
 	"license": "MIT",

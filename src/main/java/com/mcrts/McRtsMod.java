@@ -28,6 +28,6 @@ public class McRtsMod implements ModInitializer {
             }
             return true;
         });
-        LOGGER.info("MC 军团 RTS 加载完成");
+        LOGGER.info("MinecraftEVE 加载完成");
     }
 }
